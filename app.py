@@ -17,6 +17,7 @@ app = FastAPI(title="Lorey: The Story Assistant")
 class EditRequest(BaseModel):
     text: str
     mode: str  # "light", "heavy", or "extend"
+    style: str = "fantasy"  # "fantasy", "professional", "casual", or "technical"
 
 
 class ImageRequest(BaseModel):
@@ -30,7 +31,7 @@ async def api_edit(req: EditRequest):
     if not req.text.strip():
         raise HTTPException(400, "text must not be empty")
     try:
-        result = await edit_text(req.text, req.mode)
+        result = await edit_text(req.text, req.mode, req.style)
         return {"edited_text": result}
     except Exception as e:
         raise HTTPException(500, str(e))

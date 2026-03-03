@@ -159,7 +159,7 @@ btnApply.addEventListener("click", async () => {
         const res = await fetch("/api/edit", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ text, mode: currentMode }),
+            body: JSON.stringify({ text, mode: currentMode, style: document.getElementById("writing-style").value }),
         });
 
         if (!res.ok) {

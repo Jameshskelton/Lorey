@@ -234,6 +234,25 @@ section h3 {
     background: var(--accent-glow);
 }
 
+/* Style Selector */
+.style-selector {
+    margin-bottom: 0.8rem;
+}
+
+.style-selector label {
+    display: block;
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 0.3rem;
+}
+
+.style-selector .file-select {
+    width: 100%;
+    padding: 0.5rem;
+    font-size: 0.85rem;
+}
+
 /* Mode Toggles */
 .mode-toggles {
     display: flex;

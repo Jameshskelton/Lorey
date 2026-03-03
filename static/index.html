@@ -39,6 +39,15 @@
                 <button class="tab-btn" data-tab="image-section">Image Generator</button>
             </div>
             <section id="editing-section" class="tab-panel active">
+                <div class="style-selector">
+                    <label for="writing-style">Writing Style</label>
+                    <select id="writing-style" class="file-select">
+                        <option value="fantasy">Fantasy / Fiction</option>
+                        <option value="professional">Professional / Non-Fiction</option>
+                        <option value="casual">Casual / Conversational</option>
+                        <option value="technical">Technical / Documentation</option>
+                    </select>
+                </div>
                 <div class="mode-toggles">
                     <button class="mode-btn active" data-mode="light">Light Edit</button>
                     <button class="mode-btn" data-mode="heavy">Heavy Edit</button>
