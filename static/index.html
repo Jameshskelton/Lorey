@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lorey: The Story Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <img src="/static/lorey.png" alt="Lorey" class="logo">
+        <h1>Lorey: The Story Assistant</h1>
+    </header>
+
+    <main>
+        <!-- Section 1: Writing Area -->
+        <section id="writing-section">
+            <h2>Writing Area</h2>
+            <textarea id="story-text" placeholder="Begin your tale here..."></textarea>
+            <div class="writing-toolbar">
+                <span id="word-count">0 words</span>
+                <div class="file-controls">
+                    <select id="save-format" class="file-select">
+                        <option value="txt">.txt</option>
+                        <option value="docx">.docx</option>
+                    </select>
+                    <button id="btn-save" class="btn-small">Save</button>
+                    <button id="btn-load" class="btn-small">Load</button>
+                    <input type="file" id="file-input" accept=".txt,.doc,.docx" hidden>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Column: Tabbed AI Editor + Image Generator -->
+        <div id="right-column">
+            <div class="tab-bar">
+                <button class="tab-btn active" data-tab="editing-section">AI Editor</button>
+                <button class="tab-btn" data-tab="image-section">Image Generator</button>
+            </div>
+            <section id="editing-section" class="tab-panel active">
+                <div class="mode-toggles">
+                    <button class="mode-btn active" data-mode="light">Light Edit</button>
+                    <button class="mode-btn" data-mode="heavy">Heavy Edit</button>
+                    <button class="mode-btn" data-mode="extend">Extend</button>
+                </div>
+                <p class="mode-description" id="mode-description">Fix grammar, spelling, and minor phrasing.</p>
+                <button id="btn-apply" class="btn-primary">Apply to Selected Text</button>
+                <div id="edit-spinner" class="spinner hidden"></div>
+                <div id="diff-view" class="hidden">
+                    <h3>Original</h3>
+                    <div id="diff-original" class="diff-pane"></div>
+                    <h3>Edited</h3>
+                    <div id="diff-edited" class="diff-pane"></div>
+                    <div class="diff-actions">
+                        <button id="btn-accept" class="btn-primary">Accept</button>
+                        <button id="btn-reject" class="btn-small">Reject</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="image-section" class="tab-panel">
+                <div id="selected-passage" class="passage-preview">
+                    <em>Highlight a passage in the writing area to use it here.</em>
+                </div>
+                <button id="btn-generate" class="btn-primary" disabled>Generate Image</button>
+                <div id="img-spinner" class="spinner hidden"></div>
+                <div id="generated-image-container" class="hidden">
+                    <img id="generated-image" src="" alt="Generated image">
+                    <a id="btn-download" class="btn-small" download>Download</a>
+                </div>
+                <h3>Gallery</h3>
+                <div id="gallery"></div>
+            </section>
+        </div>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
